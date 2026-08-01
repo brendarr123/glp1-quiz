@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your GLP-1 Body Composition Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink: #FF1FA8;
+    --pink-bright: #FF3DBB;
+    --blue: #0FC4E0;
+    --gold: #FFB800;
+    --bg-deep: #FFFFFF;
+    --bg-panel: #FFFFFF;
+    --ink: #2A1435;
+    --ink-dim: #7B6A8A;
+    --line: rgba(255,31,168,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Manrope', sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,31,168,0.10), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(15,196,224,0.10), transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(255,184,0,0.10), transparent 50%),
+      var(--bg-deep);
+    color: var(--ink);
+    min-height:100%;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .grain{
+    position:fixed; inset:0; pointer-events:none; opacity:0.025; z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .grid-floor{
+    position:fixed; bottom:0; left:0; right:0; height:40vh; z-index:0;
+    background-image:
+      linear-gradient(rgba(255,31,168,0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,196,224,0.18) 1px, transparent 1px);
+    background-size: 60px 40px;
+    transform: perspective(300px) rotateX(60deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to top, black, transparent);
+    opacity:0.6;
+  }
+  .sun{
+    position:fixed; top:-120px; left:50%; transform:translateX(-50%);
+    width:340px; height:340px; border-radius:50%; z-index:0;
+    background: linear-gradient(180deg, var(--gold) 0%, var(--pink) 55%, var(--blue) 100%);
+    opacity:0.22; filter:blur(6px);
+  }
+  .sticker{
+    position:absolute; font-size:26px; opacity:0.85; filter:drop-shadow(2px 2px 0 rgba(0,0,0,0.06));
+    animation: float 5s ease-in-out infinite;
+  }
+  .sticker.s1{ top:-10px; left:-6px; transform:rotate(-18deg); animation-delay:0s; }
+  .sticker.s2{ top:6px; right:-4px; transform:rotate(14deg); animation-delay:0.6s; }
+  .sticker.s3{ bottom:60px; left:-18px; transform:rotate(10deg); animation-delay:1.1s; font-size:22px;}
+  .sticker.s4{ bottom:40px; right:-14px; transform:rotate(-12deg); animation-delay:1.6s; font-size:22px;}
+  @keyframes float{ 0%,100%{ transform:translateY(0) rotate(var(--r,0deg)); } 50%{ transform:translateY(-8px) rotate(var(--r,0deg)); } }
+  .wrap{
+    position:relative; z-index:2;
+    max-width:640px; margin:0 auto; padding:48px 20px 90px;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .badge{
+    font-family:'Manrope'; font-weight:800; font-size:12px; letter-spacing:3px; text-transform:uppercase;
+    color: var(--ink); background: var(--gold);
+    padding:6px 16px; border-radius:99px; margin-bottom:22px;
+    box-shadow: 4px 4px 0 var(--pink);
+  }
+  h1{
+    font-family:'Bungee', sans-serif; font-weight:400;
+    font-size: clamp(30px, 6vw, 46px); line-height:1.1;
+    text-align:center; letter-spacing:0.5px;
+    background: linear-gradient(90deg, var(--pink-bright), var(--gold) 60%, var(--blue));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow: 0 0 40px rgba(255,31,168,0.25);
+    margin-bottom:14px;
+  }
+  .sub{
+    text-align:center; color:var(--ink-dim); font-size:16px; line-height:1.6; max-width:480px; margin-bottom:8px;
+  }
+  .sub b{ color: var(--pink-bright); }
+  .card{
+    width:100%; background: var(--bg-panel);
+    border:2.5px solid var(--line);
+    border-radius:20px; padding:36px 28px;
+    box-shadow: 8px 8px 0 rgba(255,31,168,0.18), 0 20px 45px rgba(42,20,53,0.08);
+    margin-top:28px;
+    position:relative;
+  }
+  .card::before{
+    content:''; position:absolute; top:-2px; left:24px; right:24px; height:4px; border-radius:4px;
+    background: linear-gradient(90deg, var(--pink), var(--blue), var(--gold));
+  }
+  .start-btn, .nav-btn{
+    font-family:'Bungee'; font-weight:400; font-size:16px; letter-spacing:1px;
+    color: var(--bg-deep); background: var(--pink-bright);
+    border:none; border-radius:99px; padding:16px 36px; cursor:pointer;
+    box-shadow: 4px 4px 0 var(--gold);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .start-btn:hover, .nav-btn:hover:not(:disabled){
+    transform: translate(-2px,-2px);
+    box-shadow: 6px 6px 0 var(--gold);
+  }
+  .start-btn:active, .nav-btn:active{ transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--gold); }
+  .nav-btn:disabled{ opacity:0.3; cursor:not-allowed; box-shadow:none; }
+  .center{ display:flex; justify-content:center; margin-top:12px; }
+
+  .progress-wrap{ width:100%; margin-bottom:26px; }
+  .progress-track{ height:10px; background:rgba(42,20,53,0.06); border-radius:99px; overflow:hidden; border:1px solid var(--line); }
+  .progress-fill{ height:100%; background: linear-gradient(90deg, var(--pink), var(--blue)); border-radius:99px; transition:width 0.4s ease; }
+  .progress-label{ font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-dim); margin-top:8px; text-align:right; }
+
+  .q-num{ font-family:'Bungee'; font-size:13px; color: var(--gold); letter-spacing:2px; margin-bottom:10px; }
+  .q-text{ font-size:22px; font-weight:800; line-height:1.35; margin-bottom:22px; }
+
+  .opt{
+    display:block; width:100%; text-align:left;
+    background: #FDF7FB;
+    border:2px solid var(--line);
+    color: var(--ink); font-family:'Manrope'; font-weight:600; font-size:15px; line-height:1.4;
+    border-radius:14px; padding:16px 18px; margin-bottom:12px; cursor:pointer;
+    transition: all 0.15s ease;
+  }
+  .opt:hover{ border-color: var(--pink-bright); background: rgba(255,31,168,0.10); transform: translateX(4px); }
+  .opt.selected{ border-color: var(--gold); background: rgba(255,210,63,0.14); box-shadow: 0 0 0 2px var(--gold) inset; }
+
+  .footer-nav{ display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+  .back-link{ color: var(--ink-dim); font-size:13px; letter-spacing:1px; text-transform:uppercase; cursor:pointer; text-decoration:underline; background:none; border:none; font-family:'Manrope'; font-weight:700; }
+  .back-link:disabled{ opacity:0.25; cursor:not-allowed; text-decoration:none; }
+
+  .hidden{ display:none !important; }
+
+  /* Results */
+  .result-icon{ font-size:64px; text-align:center; margin-bottom:6px; }
+  .result-tag{ text-align:center; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--blue); font-weight:800; margin-bottom:6px;}
+  .result-title{
+    font-family:'Bungee'; font-size: clamp(26px, 5vw, 36px); text-align:center; line-height:1.15;
+    background: linear-gradient(90deg, var(--pink-bright), var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:18px;
+  }
+  .result-why{ background:rgba(34,231,255,0.08); border:1px solid rgba(34,231,255,0.35); border-radius:14px; padding:16px 18px; font-size:14.5px; line-height:1.6; color:var(--ink); margin-bottom:22px; }
+  .steps-label{ font-family:'Bungee'; font-size:13px; color:var(--gold); letter-spacing:2px; margin-bottom:14px; }
+  .step{ display:flex; gap:12px; margin-bottom:14px; align-items:flex-start; }
+  .step-num{
+    flex-shrink:0; width:30px; height:30px; border-radius:50%;
+    background: linear-gradient(135deg, var(--pink), var(--blue));
+    display:flex; align-items:center; justify-content:center; font-family:'Bungee'; font-size:13px; color:var(--bg-deep);
+  }
+  .step-text{ font-size:14.5px; line-height:1.55; padding-top:4px; }
+  .step-text b{ color: var(--pink-bright); }
+
+  .disclaimer{ margin-top:26px; padding-top:18px; border-top:1px dashed var(--line); font-size:12px; color:var(--ink-dim); line-height:1.6; }
+
+  .coach-cta{
+    margin-top:26px; border-radius:18px; padding:28px 24px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--pink-bright) 60%, var(--gold) 130%);
+    color:#fff; text-align:center; position:relative; overflow:hidden;
+  }
+  .coach-cta::after{
+    content:'💌'; position:absolute; font-size:80px; opacity:0.15; right:-10px; bottom:-20px; transform:rotate(-12deg);
+  }
+  .coach-eyebrow{ font-family:'Bungee'; font-size:11px; letter-spacing:2px; text-transform:uppercase; opacity:0.9; margin-bottom:10px; }
+  .coach-name{ font-family:'Bungee'; font-size:20px; margin-bottom:4px; }
+  .coach-role{ font-size:12.5px; opacity:0.9; margin-bottom:14px; font-weight:700; letter-spacing:0.5px; }
+  .coach-msg{ font-size:14.5px; line-height:1.65; margin-bottom:18px; position:relative; z-index:1; }
+  .coach-contact{ font-size:13.5px; line-height:1.9; margin-bottom:18px; position:relative; z-index:1; }
+  .coach-contact a{ color:#fff; font-weight:800; text-decoration:underline; }
+  .coach-btn{
+    display:inline-block; font-family:'Bungee'; font-size:14px; letter-spacing:0.5px;
+    background:#fff; color: var(--pink); text-decoration:none;
+    padding:14px 30px; border-radius:99px; box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+    position:relative; z-index:1;
+  }
+
+  .retake{ margin-top:22px; }
+  .retake button{
+    width:100%; background:transparent; border:2px solid var(--pink-bright); color:var(--pink-bright);
+    font-family:'Bungee'; font-size:14px; letter-spacing:1px; border-radius:99px; padding:14px; cursor:pointer;
+  }
+  .retake button:hover{ background: rgba(255,31,168,0.12); }
+
+  @media (max-width:480px){
+    .card{ padding:26px 18px; }
+    .q-text{ font-size:19px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="sun"></div>
+<div class="grid-floor"></div>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div id="screen-intro">
+    <div style="display:flex; flex-direction:column; align-items:center;">
+      <div style="position:relative; display:inline-block;">
+        <span class="sticker s1">🕶️</span>
+        <span class="sticker s2">🪩</span>
+        <span class="sticker s3">🎹</span>
+        <span class="sticker s4">⚡</span>
+        <div class="badge">📼 GenX Wellness Mixtape</div>
+      </div>
+      <h1>Your GLP-1 Body<br>Composition Blueprint</h1>
+      <p class="sub">9 quick questions. One custom strategy to help you <b>drop fat, keep your muscle, and build strength</b> while you're on a GLP-1 — no plateaus, no guesswork.</p>
+      <div class="center" style="margin-top:26px;">
+        <button class="start-btn" onclick="startQuiz()">▶ Press Play to Start</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="screen-quiz" class="hidden" style="width:100%;">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-label" id="progressLabel">Question 1 of 9</div>
+    </div>
+    <div class="card">
+      <div class="q-num" id="qNum">TRACK 01</div>
+      <div class="q-text" id="qText"></div>
+      <div id="optionsWrap"></div>
+      <div class="footer-nav">
+        <button class="back-link" id="backBtn" onclick="goBack()">← Back</button>
+        <button class="nav-btn" id="nextBtn" disabled onclick="goNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL GATE -->
+  <div id="screen-email" class="hidden" style="width:100%;">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:44px; margin-bottom:8px;">🎉</div>
+      <div class="q-text" style="text-align:center;">You're one step from your Blueprint!</div>
+      <p class="sub" style="margin:0 auto 22px;">Pop in your name and email and we'll reveal your custom strategy — plus send tips to help you stick with it.</p>
+      <input type="text" id="nameInput" placeholder="Your name" required
+        style="width:100%; padding:15px 16px; border-radius:12px; border:2px solid var(--line); font-family:'Manrope'; font-size:15px; margin-bottom:12px;">
+      <input type="email" id="emailInput" placeholder="you@email.com" required
+        style="width:100%; padding:15px 16px; border-radius:12px; border:2px solid var(--line); font-family:'Manrope'; font-size:15px; margin-bottom:8px;">
+      <div id="emailError" style="color:var(--pink); font-size:12.5px; min-height:18px; margin-bottom:6px;"></div>
+      <div class="center" style="margin-top:6px;">
+        <button class="start-btn" onclick="submitEmail()" id="emailSubmitBtn">Reveal My Blueprint →</button>
+      </div>
+      <div class="disclaimer" style="text-align:center; margin-top:20px;">We respect your inbox — no spam, unsubscribe any time.</div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="screen-result" class="hidden" style="width:100%;">
+    <div class="card" id="resultCard"></div>
+  </div>
+
+</div>
+
+<script>
+// PASTE your Google Apps Script Web App URL here (see setup instructions provided separately)
+const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+const questions = [
+  {
+    q: "How long have you been on your GLP-1?",
+    opts: [
+      { t: "Just starting out", pts: {FB:2} },
+      { t: "1–3 months in", pts: {FB:1, MG:1} },
+      { t: "3–6 months in", pts: {MG:1, PB:1} },
+      { t: "6+ months in", pts: {PB:2} }
+    ]
+  },
+  {
+    q: "Where are you in the menopause transition?",
+    opts: [
+      { t: "Pre-menopausal", pts: {FB:1} },
+      { t: "Perimenopausal", pts: {MG:1} },
+      { t: "Post-menopausal", pts: {MG:1, PB:1} },
+      { t: "Not totally sure", pts: {FB:1} }
+    ]
+  },
+  {
+    q: "What's your biggest concern right now?",
+    opts: [
+      { t: "Losing muscle along with fat", pts: {MG:3} },
+      { t: "Low energy or fatigue", pts: {GR:2} },
+      { t: "Loose or sagging skin", pts: {MG:1, PB:1} },
+      { t: "My weight loss has stalled", pts: {PB:3} },
+      { t: "Nausea or low appetite making it hard to eat", pts: {GR:3} }
+    ]
+  },
+  {
+    q: "How much protein do you typically eat in a day?",
+    opts: [
+      { t: "Honestly, I'm not tracking it", pts: {MG:2, FB:1} },
+      { t: "A little, but probably not enough", pts: {MG:2} },
+      { t: "Pretty consistent — around 80–100g", pts: {PB:1, FB:1} },
+      { t: "I actively hit a high protein target", pts: {FB:1} }
+    ]
+  },
+  {
+    q: "How often are you doing strength/resistance training right now?",
+    opts: [
+      { t: "Never", pts: {MG:3} },
+      { t: "About once a week", pts: {MG:2, FB:1} },
+      { t: "2–3 times a week", pts: {FB:1, PB:1} },
+      { t: "4+ times a week", pts: {PB:1} }
+    ]
+  },
+  {
+    q: "How's your appetite and energy on the medication?",
+    opts: [
+      { t: "Appetite is very low — hard to eat much", pts: {GR:3} },
+      { t: "Pretty manageable overall", pts: {FB:1} },
+      { t: "Some nausea or GI discomfort", pts: {GR:2} },
+      { t: "Energy is low, hard to feel like moving", pts: {GR:2, MG:1} }
+    ]
+  },
+  {
+    q: "How's your sleep most nights?",
+    opts: [
+      { t: "Under 6 hours", pts: {GR:1, MG:1} },
+      { t: "6–7 hours, kind of inconsistent", pts: {FB:1} },
+      { t: "7+ hours, pretty solid", pts: {PB:1} }
+    ]
+  },
+  {
+    q: "What's your #1 goal right now?",
+    opts: [
+      { t: "Lose fat — that's the priority", pts: {PB:1} },
+      { t: "Build and preserve muscle", pts: {MG:2} },
+      { t: "Boost energy, feel stronger day to day", pts: {GR:2} },
+      { t: "Sustainable long-term health, not just the scale", pts: {FB:2} }
+    ]
+  },
+  {
+    q: "How much time can you realistically commit to exercise per week?",
+    opts: [
+      { t: "Under 1 hour", pts: {GR:1, FB:1} },
+      { t: "1–2 hours", pts: {FB:1, MG:1} },
+      { t: "3–4 hours", pts: {MG:1, PB:1} },
+      { t: "5+ hours", pts: {PB:2} }
+    ]
+  }
+];
+
+const profiles = {
+  MG: {
+    icon: "🛼",
+    tag: "Your Result",
+    title: "Leg Warmer Legend",
+    why: "Your answers point to the #1 risk of GLP-1s: losing muscle right alongside the fat. That's the thing nobody warns you about — the scale drops, but so does your strength, your metabolism, and your shape. Time to put on the leg warmers and lift like it's leg day at the aerobics studio, every week.",
+    steps: [
+      "<b>Make protein non-negotiable.</b> Aim for roughly 100–120g a day, spread across meals — eggs, Greek yogurt, lean meat, fish, or a protein shake if your appetite is low.",
+      "<b>Strength train 2–3x a week</b>, focused on compound moves: squats, rows, presses, deadlift patterns. This is what tells your body to keep the muscle instead of burning it for fuel.",
+      "<b>Track more than the scale.</b> Measurements, how clothes fit, and strength gains matter as much as weight — the scale can't tell fat loss from muscle loss.",
+      "<b>Eat around your workouts</b> if appetite allows — a small protein-forward snack before or after training helps your muscles get the signal to rebuild."
+    ]
+  },
+  PB: {
+    icon: "📼",
+    tag: "Your Result",
+    title: "Mixtape: Side B",
+    why: "You've put in real months of work, and now progress has stalled — totally normal, and it just means it's time to flip the tape and remix the approach. Plateaus usually mean your body has adapted to what you've been doing, not that something's wrong with you.",
+    steps: [
+      "<b>Reassess your intake.</b> As you've lost weight, your calorie and protein needs have likely shifted — what worked at month one may need an update now.",
+      "<b>Add progressive overload.</b> If your strength training has stayed the same for months, your muscles have adapted too — increase weight, reps, or sets gradually.",
+      "<b>Loop in your prescriber.</b> Plateaus are a normal, common conversation to have about dose, timing, or next steps — you don't have to guess alone.",
+      "<b>Track non-scale wins.</b> Strength, energy, sleep, and measurements often keep improving even when the number on the scale pauses."
+    ]
+  },
+  GR: {
+    icon: "🎧",
+    tag: "Your Result",
+    title: "Slow Jam Rebuild",
+    why: "Between low appetite, nausea, or fatigue, your body is asking you to slow the tempo down — and that's okay. Pushing hard right now would backfire. The move is small, nutrient-dense, and gentle, so you protect your energy and your muscle while your body adjusts.",
+    steps: [
+      "<b>Go small and frequent.</b> Instead of 3 big meals, try 4–5 small nutrient-dense ones — cottage cheese, eggs, a protein shake, soup with beans.",
+      "<b>Move gently, not hard.</b> Walking, light resistance bands, or restorative yoga keep your muscles engaged without asking too much of a tired body.",
+      "<b>Protect hydration and electrolytes</b> — nausea and low appetite can quietly dehydrate you, which makes fatigue worse.",
+      "<b>Talk to your prescriber</b> if nausea is significant — small tweaks to dose or timing can make eating enough much easier."
+    ]
+  },
+  FB: {
+    icon: "🎸",
+    tag: "Your Result",
+    title: "Big Hair, Fresh Start",
+    why: "You're newer to this journey — the medication, the training, or both — and that's actually the best time to build habits that last. No need to overhaul everything at once. Start with the fundamentals and let the rest build from there.",
+    steps: [
+      "<b>Start strength training 2x a week</b>, full-body, nothing fancy — this builds the habit and protects muscle from day one.",
+      "<b>Set a simple protein target per meal</b> (20–30g) instead of trying to track everything — simple beats perfect when you're just starting.",
+      "<b>Build a consistent sleep routine</b> — it's one of the biggest levers for hunger regulation and muscle recovery, and it's easy to skip.",
+      "<b>Play the long game.</b> This is a marathon, not a sprint — steady, sustainable habits will get you further than an all-or-nothing start."
+    ]
+  }
+};
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+function startQuiz(){
+  document.getElementById('screen-intro').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  document.getElementById('qNum').textContent = "TRACK " + String(current+1).padStart(2,'0');
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressLabel').textContent = `Question ${current+1} of ${questions.length}`;
+  document.getElementById('progressFill').style.width = ((current)/questions.length*100) + '%';
+
+  const wrap = document.getElementById('optionsWrap');
+  wrap.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt' + (answers[current] === i ? ' selected' : '');
+    btn.textContent = opt.t;
+    btn.onclick = () => selectOption(i);
+    wrap.appendChild(btn);
+  });
+
+  document.getElementById('backBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = answers[current] === null;
+  document.getElementById('nextBtn').textContent = current === questions.length - 1 ? "Get My Result →" : "Next →";
+}
+
+function selectOption(i){
+  answers[current] = i;
+  document.querySelectorAll('.opt').forEach((el, idx) => el.classList.toggle('selected', idx === i));
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function goBack(){
+  if(current > 0){ current--; renderQuestion(); }
+}
+
+function goNext(){
+  if(current < questions.length - 1){
+    current++;
+    renderQuestion();
+  } else {
+    showEmailGate();
+  }
+}
+
+function calculateProfile(){
+  const scores = {MG:0, PB:0, GR:0, FB:0};
+  answers.forEach((ansIdx, qIdx) => {
+    const opt = questions[qIdx].opts[ansIdx];
+    for(const k in opt.pts){ scores[k] += opt.pts[k]; }
+  });
+  const order = ['MG','GR','PB','FB'];
+  let winner = order[0];
+  order.forEach(k => { if(scores[k] > scores[winner]) winner = k; });
+  return winner;
+}
+
+let capturedEmail = "";
+let capturedName = "";
+let capturedProfileKey = "";
+
+function showEmailGate(){
+  capturedProfileKey = calculateProfile();
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-email').classList.remove('hidden');
+}
+
+function submitEmail(){
+  const nameInput = document.getElementById('nameInput');
+  const input = document.getElementById('emailInput');
+  const errorEl = document.getElementById('emailError');
+  const name = nameInput.value.trim();
+  const email = input.value.trim();
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if(!name){
+    errorEl.textContent = "Please enter your name.";
+    return;
+  }
+  if(!isValidEmail){
+    errorEl.textContent = "Please enter a valid email address.";
+    return;
+  }
+  errorEl.textContent = "";
+  capturedName = name;
+  capturedEmail = email;
+
+  const btn = document.getElementById('emailSubmitBtn');
+  btn.textContent = "Saving...";
+  btn.disabled = true;
+
+  // Send to Google Sheets via Apps Script Web App (fire-and-forget, no-cors)
+  if(GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.indexOf("PASTE_YOUR") === -1){
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({
+        name: capturedName,
+        email: capturedEmail,
+        profile: profiles[capturedProfileKey].title,
+        timestamp: new Date().toISOString()
+      })
+    }).catch(() => {});
+  }
+
+  document.getElementById('screen-email').classList.add('hidden');
+  showResult(capturedProfileKey);
+}
+
+function showResult(profileKey){
+  const winner = profileKey || calculateProfile();
+  const p = profiles[winner];
+  document.getElementById('screen-result').classList.remove('hidden');
+
+  document.getElementById('resultCard').innerHTML = `
+    <div class="result-icon">${p.icon}</div>
+    <div class="result-tag">${p.tag}</div>
+    <div class="result-title">${p.title}</div>
+    <div class="result-why">${p.why}</div>
+    <div class="steps-label">YOUR STRATEGY</div>
+    ${p.steps.map((s, i) => `
+      <div class="step">
+        <div class="step-num">${i+1}</div>
+        <div class="step-text">${s}</div>
+      </div>
+    `).join('')}
+    <div class="disclaimer">This quiz offers general wellness guidance and isn't medical advice. Talk with your prescriber about anything specific to your GLP-1 medication, dosing, or health history.</div>
+    <div class="coach-cta">
+      <div class="coach-eyebrow">You don't have to do this alone</div>
+      <div class="coach-name">Brenda Rogers</div>
+      <div class="coach-role">GLP1 Girlfriend Coach</div>
+      <div class="coach-msg">I help women just like you go from losing weight to losing it <i>for good</i> — protecting your muscle, reaching your maintenance dose with confidence, and stepping into the energy to go live your life and share your gifts with the world.</div>
+      <div class="coach-contact">
+        📧 <a href="mailto:brenda@brendarogers.ca">brenda@brendarogers.ca</a><br>
+        📸 DM me on IG <a href="https://instagram.com/GLP1GirlfriendCoach" target="_blank" rel="noopener">@GLP1GirlfriendCoach</a>
+      </div>
+      <a class="coach-btn" href="mailto:brenda@brendarogers.ca?subject=I%20want%20to%20book%20Your%20Don't%20Stop%20Believin'%20Call" target="_blank" rel="noopener">Book Your Don't Stop Believin' Call →</a>
+    </div>
+    <div class="retake"><button onclick="retake()">↺ Play It Again</button></div>
+  `;
+}
+
+function retake(){
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  capturedEmail = "";
+  capturedName = "";
+  capturedProfileKey = "";
+  document.getElementById('nameInput').value = "";
+  document.getElementById('emailInput').value = "";
+  document.getElementById('emailError').textContent = "";
+  const btn = document.getElementById('emailSubmitBtn');
+  btn.textContent = "Reveal My Blueprint →";
+  btn.disabled = false;
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-intro').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
